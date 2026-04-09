@@ -28,7 +28,7 @@
             border-bottom: 1px solid #1a2e23;
         }
 
-        .logo { font-weight: 800; font-size: 1.5rem; color: var(--accent-green); }
+        .logo { font-weight: 800; font-size: 1.5rem; color: var(--accent-green); letter-spacing: 1px; }
 
         .hero {
             padding: 6rem 10%;
@@ -67,15 +67,14 @@
         h2 { font-size: 2rem; margin-bottom: 3rem; display: flex; align-items: center; gap: 1rem; }
         h2::after { content: ""; height: 2px; background: var(--accent-green); flex: 1; opacity: 0.3; }
 
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
-        .card { background: var(--card-bg); padding: 2rem; border-radius: 15px; border: 1px solid #1a2e23; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card { background: var(--card-bg); padding: 2rem; border-radius: 15px; border: 1px solid #1a2e23; transition: 0.3s; }
+        .card:hover { border-color: var(--accent-green); transform: translateY(-5px); }
 
         .project-display { background: var(--card-bg); border-radius: 20px; overflow: hidden; border: 1px solid #1a2e23; }
         .screenshot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 25px; background: #080d0b; }
         .screenshot-grid img { width: 100%; border-radius: 8px; border: 1px solid #1a2e23; transition: 0.3s; }
-        .screenshot-grid img:hover { transform: scale(1.02); border-color: var(--accent-green); }
 
-        /* Contact Form */
         .contact-form { max-width: 600px; margin: 0 auto; background: var(--card-bg); padding: 2.5rem; border-radius: 20px; border: 1px solid #1a2e23; }
         .form-group { margin-bottom: 1.5rem; }
         .form-group label { display: block; margin-bottom: 0.5rem; color: var(--accent-green); font-size: 0.9rem; }
@@ -83,12 +82,10 @@
             width: 100%; padding: 12px; background: var(--input-bg); border: 1px solid #25362b;
             border-radius: 8px; color: white; outline: none;
         }
-        input:focus, textarea:focus { border-color: var(--accent-green); }
         .btn {
             background: var(--accent-green); color: #0a0f0d; padding: 12px 30px; border: none;
             border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; transition: 0.3s;
         }
-        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
 
         @media (max-width: 768px) {
             .hero { flex-direction: column; text-align: center; }
@@ -101,7 +98,7 @@
 
     <nav>
         <div class="logo">UNO.AQUINO</div>
-        <div style="color: var(--text-dim)">Portfolio 2026</div>
+        <div style="color: var(--text-dim)">Portfolio</div>
     </nav>
 
     <header class="hero">
@@ -115,22 +112,58 @@
                 <li><i class="fas fa-phone"></i> 0963 443 3024</li>
                 <li><i class="fab fa-facebook"></i> <a href="https://web.facebook.com/gendrano.uno" target="_blank">Uno Aquino</a></li>
             </ul>
-            <p>An 18-year-old BSIT student at CNSC. I specialize in graphics design, technical writing, and Java development.</p>
+            <p>18-year-old BSIT student at CNSC. I blend 1st-year IT fundamentals like Java and HTML with creative expertise in graphics design and technical writing.</p>
         </div>
     </header>
 
-    <section id="projects">
-        <h2>System Project</h2>
-        <div class="project-display">
-            <div style="padding: 2rem;">
-                <h3 style="color: var(--accent-green)">Lending and Borrower Management System</h3>
-                <p style="margin-top: 0.5rem; color: var(--text-dim)">A Java-based application utilizing Singly Linked Lists and File I/O for efficient data management.</p>
+    <section id="experience">
+        <h2>Experience & Projects</h2>
+        <div class="grid">
+            <div class="card">
+                <h3 style="color: var(--accent-green)">Work Immersion</h3>
+                <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 1rem;">Senior High School Requirement</p>
+                <p>Gained hands-on experience in office productivity, technical reporting, and basic computer troubleshooting within a professional environment.</p>
             </div>
+            <div class="card">
+                <h3 style="color: var(--accent-green)">Lending System</h3>
+                <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 1rem;">Java Development Project</p>
+                <p>Developed a "Lending and Borrower Management System" using Java. Features include data persistence via .txt files and basic record management.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2>Education</h2>
+        <div class="grid">
+            <div class="card">
+                <h3 style="color: var(--accent-green)">College</h3>
+                <p><strong>Camarines Norte State College (CNSC)</strong></p>
+                <p>Bachelor of Science in Information Technology</p>
+                <p style="font-size: 0.85rem; color: var(--text-dim)">Daet, Camarines Norte | 1st Year</p>
+            </div>
+            <div class="card">
+                <h3 style="color: var(--accent-green)">Secondary</h3>
+                <p><strong>Manila Bicol Southroad Academy Inc. (MBSRA)</strong></p>
+                <p>Junior & Senior High School</p>
+                <p style="font-size: 0.85rem; color: var(--text-dim)">Bagong Silang, Labo, Camarines Norte</p>
+            </div>
+            <div class="card">
+                <h3 style="color: var(--accent-green)">Primary</h3>
+                <p><strong>Glicerio Zabala Braulio Placido Elem. School (GZBP)</strong></p>
+                <p>Elementary Education</p>
+                <p style="font-size: 0.85rem; color: var(--text-dim)">Anameam, Labo, Camarines Norte</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>System Screenshots</h2>
+        <div class="project-display">
             <div class="screenshot-grid">
-                <img src="ss1.jpg" alt="Dashboard View">
-                <img src="ss2.jpg" alt="Borrower List">
-                <img src="ss3.jpg" alt="Transaction Entry">
-                <img src="ss4.jpg" alt="Report Generation">
+                <img src="ss1.jpg" alt="System Screenshot 1">
+                <img src="ss2.jpg" alt="System Screenshot 2">
+                <img src="ss3.jpg" alt="System Screenshot 3">
+                <img src="ss4.jpg" alt="System Screenshot 4">
             </div>
         </div>
     </section>
@@ -148,7 +181,7 @@
             </div>
             <div class="form-group">
                 <label>Message</label>
-                <textarea rows="5" placeholder="Let's talk about a project..."></textarea>
+                <textarea rows="5" placeholder="Let's connect..."></textarea>
             </div>
             <button type="submit" class="btn">Send Message</button>
         </form>
