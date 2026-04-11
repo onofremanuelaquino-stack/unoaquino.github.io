@@ -68,12 +68,14 @@
         h2::after { content: ""; height: 2px; background: var(--accent-green); flex: 1; opacity: 0.3; }
 
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
-        .card { background: var(--card-bg); padding: 2rem; border-radius: 15px; border: 1px solid #1a2e23; transition: 0.3s; }
+        .card { background: var(--card-bg); padding: 2rem; border-radius: 15px; border: 1px solid #1a2e23; transition: 0.3s; height: 100%; }
         .card:hover { border-color: var(--accent-green); transform: translateY(-5px); }
 
+        .tag { font-size: 0.75rem; background: rgba(46, 204, 113, 0.1); color: var(--accent-green); padding: 3px 10px; border-radius: 5px; margin-top: 10px; display: inline-block; }
+
         .project-display { background: var(--card-bg); border-radius: 20px; overflow: hidden; border: 1px solid #1a2e23; }
-        .screenshot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 25px; background: #080d0b; }
-        .screenshot-grid img { width: 100%; border-radius: 8px; border: 1px solid #1a2e23; transition: 0.3s; }
+        .screenshot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; padding: 25px; background: #080d0b; }
+        .screenshot-grid img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; border: 1px solid #1a2e23; transition: 0.3s; }
 
         .contact-form { max-width: 600px; margin: 0 auto; background: var(--card-bg); padding: 2.5rem; border-radius: 20px; border: 1px solid #1a2e23; }
         .form-group { margin-bottom: 1.5rem; }
@@ -88,9 +90,9 @@
         }
 
         @media (max-width: 768px) {
-            .hero { flex-direction: column; text-align: center; }
+            .hero { flex-direction: column; text-align: center; padding-top: 3rem; }
+            .hero-content h1 { font-size: 2.5rem; }
             .contact-list li { justify-content: center; }
-            .screenshot-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -112,22 +114,25 @@
                 <li><i class="fas fa-phone"></i> 0963 443 3024</li>
                 <li><i class="fab fa-facebook"></i> <a href="https://web.facebook.com/gendrano.uno" target="_blank">Uno Aquino</a></li>
             </ul>
-            <p>18-year-old BSIT student at CNSC. I blend 1st-year IT fundamentals like Java and HTML with creative expertise in graphics design and technical writing.</p>
+            <p>18-year-old BSIT student at CNSC. I specialize in the technical operations and backend logic of digital systems, combined with hands-on experience in retail sales and inventory management.</p>
         </div>
     </header>
 
     <section id="experience">
-        <h2>Experience & Projects</h2>
+        <h2>Professional Experience</h2>
         <div class="grid">
             <div class="card">
-                <h3 style="color: var(--accent-green)">Work Immersion</h3>
-                <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 1rem;">Senior High School Requirement</p>
-                <p>Gained hands-on experience in office productivity, technical reporting, and basic computer troubleshooting within a professional environment.</p>
+                <h3 style="color: var(--accent-green)">Sampaguita Dept. Store</h3>
+                <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem;">Sales & Service Immersion</p>
+                <p>Managed the main service counter, assisted senior staff, and handled customer inquiries. Performed product demonstrations and successfully convinced customers to drive retail sales.</p>
+                <span class="tag">Direct Sales</span> <span class="tag">Customer Service</span>
             </div>
+            
             <div class="card">
-                <h3 style="color: var(--accent-green)">Lending System</h3>
-                <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 1rem;">Java Development Project</p>
-                <p>Developed a "Lending and Borrower Management System" using Java. Features include data persistence via .txt files and basic record management.</p>
+                <h3 style="color: var(--accent-green)">Gadget & Tech Center</h3>
+                <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem;">Operations & Technical Assistant</p>
+                <p>Oversaw daily opening/closing routines and inventory auditing. Assisted technicians with hardware diagnostics and managed online customer engagement via Facebook.</p>
+                <span class="tag">Inventory Management</span> <span class="tag">Operations</span>
             </div>
         </div>
     </section>
@@ -138,8 +143,8 @@
             <div class="card">
                 <h3 style="color: var(--accent-green)">College</h3>
                 <p><strong>Camarines Norte State College (CNSC)</strong></p>
-                <p>Bachelor of Science in Information Technology</p>
-                <p style="font-size: 0.85rem; color: var(--text-dim)">Daet, Camarines Norte | 1st Year</p>
+                <p>BS in Information Technology</p>
+                <p style="font-size: 0.85rem; color: var(--text-dim)">Daet, Camarines Norte | 2025 - Present</p>
             </div>
             <div class="card">
                 <h3 style="color: var(--accent-green)">Secondary</h3>
@@ -149,7 +154,7 @@
             </div>
             <div class="card">
                 <h3 style="color: var(--accent-green)">Primary</h3>
-                <p><strong>Glicerio Zabala Braulio Placido Elem. School (GZBP)</strong></p>
+                <p><strong>Glicerio Zabala Braulio Placido Elem. (GZBP)</strong></p>
                 <p>Elementary Education</p>
                 <p style="font-size: 0.85rem; color: var(--text-dim)">Anameam, Labo, Camarines Norte</p>
             </div>
@@ -157,9 +162,30 @@
     </section>
 
     <section id="projects">
-        <h2>System Screenshots</h2>
+        <h2>Technical Projects</h2>
+        <div class="grid">
+            <div class="card">
+                <h3 style="color: var(--accent-green)">Modulo Clash (Game)</h3>
+                <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem;">Backend Developer</p>
+                <p>Engineered core randomization logic and score-tracking algorithms for a card-based system. Focused on backend functionality and mathematical win-state management.</p>
+                <span class="tag">Java Logic</span> <span class="tag">Algorithms</span>
+            </div>
+            
+            <div class="card">
+                <h3 style="color: var(--accent-green)">Lending System</h3>
+                <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem;">Lead Developer</p>
+                <p>Created a standalone Java application for borrower tracking. Built custom file-handling systems to manage records using persistent .txt data storage.</p>
+                <span class="tag">File I/O</span> <span class="tag">System Design</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>Immersion & System Gallery</h2>
         <div class="project-display">
             <div class="screenshot-grid">
+                <img src="sampaguita1.jpg" alt="Sampaguita Dept Store Counter">
+                <img src="sampaguita2.jpg" alt="Sales Demo Immersion">
                 <img src="ss1.jpg" alt="System Screenshot 1">
                 <img src="ss2.jpg" alt="System Screenshot 2">
                 <img src="ss3.jpg" alt="System Screenshot 3">
@@ -181,14 +207,14 @@
             </div>
             <div class="form-group">
                 <label>Message</label>
-                <textarea rows="5" placeholder="Let's connect..."></textarea>
+                <textarea rows="5" placeholder="Let's build something together..."></textarea>
             </div>
             <button type="submit" class="btn">Send Message</button>
         </form>
     </section>
 
     <footer style="padding: 3rem; text-align: center; opacity: 0.5; font-size: 0.8rem;">
-        <p>&copy; 2026 Onofre Manuel G. Aquino | Built with HTML & CSS</p>
+        <p>&copy; 2026 Onofre Manuel G. Aquino | Technical Portfolio</p>
     </footer>
 
 </body>
